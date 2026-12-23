@@ -25,7 +25,7 @@
 
 <p align="center">把一台 Windows 电脑上的磁盘，显示成同一局域网里另一台电脑上的本地磁盘。</p>
 
-<p align="center"><a href="https://ehnap.one/yonderdisk/">宣传页</a></p>
+<p align="center"><a href="https://ehnap.github.io/yonderdisk/">宣传页</a></p>
 
 彼盘让两台 Windows 电脑在局域网里共用磁盘。一台负责提供磁盘，一台负责把这些盘挂出来。资源管理器「此电脑」里看到的是盘符，不是网络位置。它走 WinFsp 的本地磁盘设备，磁盘管理器里不会出现一块新的物理盘。
 

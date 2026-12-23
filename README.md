@@ -25,7 +25,7 @@
 
 <p align="center">Show one Windows PC's disks as local disks on another PC on the same LAN.</p>
 
-<p align="center"><a href="https://ehnap.one/yonderdisk/">Landing page</a></p>
+<p align="center"><a href="https://ehnap.github.io/yonderdisk/">Landing page</a></p>
 
 YonderDisk lets two Windows computers share disks on a LAN. One PC provides the disks. The other mounts them. File Explorer shows drive letters under This PC, not a network location. The mount uses WinFsp's local disk device, so Disk Management does not gain a new physical disk.
 
