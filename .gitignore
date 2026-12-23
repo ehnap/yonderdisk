@@ -1,0 +1,7 @@
+/target
+apps/yonderdisk/src-tauri/target/
+**/*.rs.bk
+*.tmp
+.diskmap-*.tmp
+node_modules/
+apps/yonderdisk/dist/

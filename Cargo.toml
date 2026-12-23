@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/diskmap-protocol",
+    "crates/diskmap-client",
+    "crates/diskmap-server",
+    "apps/yonderdisk/src-tauri",
+    "third_party/winfsp-sys",
+]
+
+# Upstream winfsp-sys runs bindgen. This copy uses the bindings already
+# generated for WinFsp 2.1, so 彼盘 builds without libclang.
+[patch.crates-io]
+winfsp-sys = { path = "third_party/winfsp-sys" }
+
+[workspace.package]
+edition = "2021"
+license = "GPL-3.0"
+publish = false
+version = "0.1.0"

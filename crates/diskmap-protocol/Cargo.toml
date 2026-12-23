@@ -1,0 +1,10 @@
+[package]
+name = "diskmap-protocol"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+version.workspace = true
+description = "彼盘的长度前缀 RPC 和路径检查"
+
+[dependencies]
+thiserror = "2"

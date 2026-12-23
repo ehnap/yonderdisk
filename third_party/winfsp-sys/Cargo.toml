@@ -1,0 +1,16 @@
+[package]
+name = "winfsp-sys"
+version = "0.12.1+winfsp-2.1"
+edition = "2021"
+license = "GPL-3.0"
+publish = false
+description = "Vendored WinFsp bindings that reuse pregenerated code instead of running bindgen"
+
+[lib]
+doctest = false
+
+[features]
+# Kept so the `winfsp` crate's `system` feature still resolves. Linking always
+# uses the import library in `lib/`, so a WinFsp SDK install is not required to build.
+system = []
+docsrs = []

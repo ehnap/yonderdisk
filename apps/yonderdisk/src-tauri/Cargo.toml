@@ -1,0 +1,53 @@
+[package]
+name = "yonderdisk"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+version.workspace = true
+description = "彼盘 / YonderDisk"
+
+[features]
+# Production embeds the built pages. `tauri dev` turns this off and uses the Vite server.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[lib]
+name = "yonderdisk"
+path = "src/lib.rs"
+
+[[bin]]
+name = "yonderdisk"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+diskmap-client = { path = "../../../crates/diskmap-client" }
+diskmap-protocol = { path = "../../../crates/diskmap-protocol" }
+diskmap-server = { path = "../../../crates/diskmap-server" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "registry"] }
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinHttp",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_Security_WinTrust",
+    "Win32_System_Console",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
