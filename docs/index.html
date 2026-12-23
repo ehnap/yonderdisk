@@ -15,9 +15,9 @@
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="canonical" href="https://ehnap.github.io/yonderdisk/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="zh-CN" href="https://ehnap.github.io/yonderdisk/">
+<link rel="alternate" hreflang="en" href="https://ehnap.github.io/yonderdisk/en.html">
+<link rel="alternate" hreflang="x-default" href="https://ehnap.github.io/yonderdisk/">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -30,19 +30,15 @@
   --p-accent: #e07a2f; --p-accent-ink: #111111; --p-action: #e07a2f; --p-action-ink: #111111;
   --p-inv-bg: #2a2118; --p-inv-surface: #362d23; --p-inv-ink: #f4ebd9; --p-inv-muted: #a19789;
   --p-inv-accent: #e07a2f; --p-inv-accent-ink: #111111; --p-inv-action: #e07a2f; --p-inv-action-ink: #111111;
-  --font-display: "Familjen Grotesk", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-  --font-text: "Familjen Grotesk", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-text: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.03em;
 }
 </style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/files/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/yonderdisk/mock.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <link rel="stylesheet" href="assets/scenes/scenes.css">
 <link rel="stylesheet" href="assets/scenes/parts-lock-into-the-whole/scene.css">
@@ -55,66 +51,72 @@
 <link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 <script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
 <style>
-  /* hero collage: 彼盘 screens as pieces */
   .ly-collage { container-type: inline-size; }
-  .ly-collage .pc-role, .ly-collage .pc-share, .ly-collage .pc-vols, .ly-collage .pc-pc, .ly-collage .pc-cli {
-    background: #fff9f0; color: #2a2118; padding: 4.2cqw; display: grid; align-content: start; gap: 1.8cqw;
-    font: 400 max(13px, 2cqw)/1.35 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  .hero--triptych .ly-collage { height: auto; align-self: center; aspect-ratio: 3 / 2; }
+  .ly-collage.is-cycling > .ly-collage__set { transition-duration: .28s; }
+  .ly-collage .yd-hero-win {
+    left: 0; top: 0; width: 100%; height: 100%;
+    padding: 0; background: #f4ebd9; border-radius: 12px;
   }
-  .pc-role h4, .pc-share h4, .pc-vols h4, .pc-pc h4, .pc-cli h4 { margin: 0; font: 500 max(13px, 2.6cqw)/1.2 inherit; }
-  .pc-role .card, .pc-vols .row, .pc-pc .row, .pc-share .row {
-    display: grid; gap: .4cqw; padding: 1.6cqw 1.8cqw; border: 1px solid #e4d3b8; border-radius: 1.4cqw; background: #f7efe0;
+  .ly-collage .yd-hero-win .yd-mock {
+    width: 100%; height: 100%; border: 0; border-radius: inherit; box-shadow: none;
   }
-  .pc-role .card b, .pc-vols .row b, .pc-pc .row b { font-weight: 500; }
-  .pc-role .card small, .pc-share small, .pc-cli small { color: #6d5b48; font-size: max(13px, 1.7cqw); }
-  .pc-share .key { font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em; }
-  .pc-cli { background: #2a2118; color: #fff6e8; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: max(13px, 1.8cqw); }
-  .pc-cli h4 { color: #fff6e8; }
-  .pc-pc .letter { color: #e07a2f; font-weight: 500; }
-  /* app-frame */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel, .app > .app__pane > .ui-files { width: 100%; max-width: none; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app .ui-win { display: flex; flex-direction: column; }
-  .app .ui-win__body { flex: 1 1 auto; min-height: 0; }
-  .app .ui-files { padding: 16px; align-content: start; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  .ly-collage .yd-hero-win .yd-content { padding: 16px 18px; overflow: hidden; }
+  .ly-collage .yd-hero-win .yd-page-head { margin-bottom: 12px; }
+  .ly-collage .yd-hero-win .yd-page-head h1 { font-size: 18px; }
+  .ly-collage .yd-hero-win .yd-stat-value { font-size: 16px; }
+  .ly-collage .yd-hero-win .yd-stats { margin-bottom: 10px; gap: 8px; }
+  .ly-collage .yd-hero-win .yd-role-page { height: 100%; padding: 18px 20px; }
+  .ly-collage .yd-hero-win .yd-role-center { margin-top: 16px; }
+  .ly-collage .yd-hero-win .yd-sidebar { width: 148px; }
+  #steps .panel, #features .panel { --p-h: 220px; max-height: 260px; }
+  main > #features,
+  main > #claim,
+  main > #link {
+    height: auto;
+    min-height: 0;
+  }
+  main > #link { padding: 88px 0 72px; }
+  main > #link > .wrap { height: auto; }
+  main > #features { padding: 88px 0 40px; }
+  main > #claim { padding: 48px 0 72px; }
+  main > #features > .wrap,
+  main > #claim > .wrap { height: auto; justify-content: flex-start; }
+  #features .grid { row-gap: 24px; }
+  .claim-line {
+    font: var(--display-weight) clamp(36px, 4.4vw, 64px)/1.22 var(--font-display);
+    letter-spacing: var(--display-tracking);
+    max-width: 8em;
+  }
+  #claim .t-lead { margin-top: 16px; max-width: 28em; }
+  .yd-link-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .yd-link-pair .yd-mock { height: auto; min-height: 0; }
+  .yd-link-pair .yd-shell { height: auto; min-height: 0; }
+  .yd-link-pair .yd-content { overflow: hidden; padding: 16px 18px; }
+  .yd-link-pair .yd-sidebar { width: 148px; }
+  .yd-link-pair .yd-page-head h1 { font-size: 18px; }
+  .yd-link-pair .yd-stat-value { font-size: 16px; }
+  .yd-link-pair .yd-stats { gap: 8px; margin-bottom: 12px; }
   @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: 252px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+    .hero--triptych .ly-collage { aspect-ratio: 4 / 3; width: 100%; }
+    .yd-link-pair { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-  #steps .panel, #features .panel { --p-h: 280px; max-height: 340px; }
-  @media (max-width: 639px) { #steps .panel, #features .panel { --p-h: 200px; } }
-  /* scene: 彼盘 window panels */
-  .yd .pl__bar { display: flex; align-items: center; gap: 12px; padding: 0 14px; background: #eaddc6; }
-  .yd .pl__bar b { font-weight: 500; }
-  .yd .pl__side { padding: 12px; display: grid; align-content: start; gap: 4px; background: #eaddc6; }
-  .yd .pl__side span { padding: 6px 8px; border-radius: 8px; }
-  .yd .pl__side span.on { background: #f3d7b8; }
-  .yd .pl__main { padding: 16px; display: grid; align-content: start; gap: 10px; background: #fff9f0; }
-  .yd .statrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .yd .stat { padding: 8px; border: 1px solid #e4d3b8; border-radius: 8px; background: #f7efe0; }
-  .yd .stat small { display: block; color: #6d5b48; }
-  .yd .pl__title { font-size: 16px; font-weight: 500; }
-  .yd .pl__insp { padding: 14px; display: grid; align-content: start; gap: 8px; background: #fff6ea; }
-  .yd .pl__insp h4 { margin: 0; font: 500 13px/1.4 inherit; color: #6d5b48; }
-  .yd .mounts { display: grid; gap: 6px; }
-  .yd .mounts div { padding: 8px 10px; border: 1px solid #e4d3b8; border-radius: 8px; background: #f7efe0; }
-  .claim-line { font: var(--display-weight) clamp(36px, 5vw, 72px)/1.08 var(--font-display); letter-spacing: var(--display-tracking); max-width: 16ch; }
   .nav__logo img, .footer .nav__logo img { width: 28px; height: 28px; border-radius: 7px; }
+  .lang-switch { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+  .lang-switch a { color: var(--muted); text-decoration: none; }
+  .lang-switch a[aria-current="page"] { color: var(--ink); }
+  .lang-switch a:hover, .lang-switch a:focus-visible { color: var(--ink); }
+  @media (max-width: 639px) {
+    .nav:not(.is-open) .nav__actions .lang-switch { display: inline-flex; }
+    .nav.is-open .nav__actions .lang-switch { justify-content: center; }
+  }
   @media (min-width: 640px) and (max-width: 1023px) {
-    #features { --h: 2; }
     #faq { --h: 2; }
   }
 </style>
@@ -138,6 +140,10 @@
       <div class="nav__item"><a class="nav__link" href="#faq">问题</a></div>
     </nav>
     <div class="nav__actions">
+      <nav class="lang-switch" aria-label="语言">
+        <a href="index.html" hreflang="zh-CN" aria-current="page">中文</a>
+        <a href="en.html" hreflang="en">EN</a>
+      </nav>
       <a class="btn btn--primary" href="https://github.com/ehnap/yonderdisk">获取源码<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单">
@@ -153,51 +159,72 @@
         <h1 id="hero-h">Windows 局域网磁盘共享</h1>
         <p class="hero__lead">挂到另一台电脑的此电脑，显示为本地磁盘。端口 18765。</p>
       </div>
-      <div class="ly-collage span-6 start-4" role="img" aria-label="彼盘窗口：选择角色、显示磁盘监听，以及此电脑里的本地磁盘">
+      <div class="ly-collage span-6 start-4" role="img" aria-label="彼盘窗口：选择角色、显示磁盘已挂上，以及提供磁盘连接">
         <div class="ly-collage__set is-on">
-          <div class="ly-piece pc-role" style="left: 3%; top: 4%; width: 48%">
-            <h4>这台电脑是哪一边？</h4>
-            <div class="card"><b>提供磁盘</b><small>不用安装 WinFsp，不用管理员</small></div>
-            <div class="card"><b>显示磁盘</b><small>需要 WinFsp 2.1 和管理员</small></div>
-          </div>
-          <div class="ly-piece pc-share" style="left: 53%; top: 6%; width: 43%">
-            <h4>发给对方</h4>
-            <div class="row"><small>局域网</small><b>192.168.1.20:18765</b></div>
-            <div class="row"><small>共享密钥</small><b class="key">••••••••••••</b></div>
-            <small>由显示磁盘生成，端口 18765</small>
-          </div>
-          <div class="ly-piece pc-pc" style="left: 8%; top: 48%; width: 88%; height: 48%">
-            <h4>此电脑</h4>
-            <div class="row"><span class="letter">Z:</span> <b>YonderDisk-C</b> 本地磁盘</div>
-            <div class="row"><span class="letter">Y:</span> <b>YonderDisk-D</b> 本地磁盘</div>
-            <div class="row"><span class="letter">X:</span> <b>YonderDisk-E</b> 本地磁盘</div>
+          <div class="ly-piece yd-hero-win">
+            <div class="yd-mock">
+              <div class="yd-role-page">
+                <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">YonderDisk</div></div></div>
+                <div class="yd-role-center">
+                  <h1>这台电脑是哪一边？</h1>
+                  <p class="yd-lede">两台电脑各开一次，各选一边。共享密钥由显示磁盘那边生成，提供磁盘这边填进去。</p>
+                  <div class="yd-role-grid">
+                    <div class="yd-role-card"><h2>提供磁盘</h2><p>磁盘在这台电脑上。</p><ul><li>不用安装 WinFsp</li><li>不用管理员</li><li>连上之后，对方可以浏览列出的盘</li></ul></div>
+                    <div class="yd-role-card"><h2>显示磁盘</h2><p>磁盘要出现在这台电脑上。</p><ul><li>需要安装 WinFsp 2.1</li><li>需要管理员</li><li>对方的盘会显示为本地磁盘</li></ul></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece pc-vols" style="left: 4%; top: 6%; width: 54%">
-            <h4>将要共享的卷</h4>
-            <div class="row"><b>C:</b> Windows · NTFS · 固定</div>
-            <div class="row"><b>D:</b> Data · NTFS · 固定</div>
-            <div class="row"><b>E:</b> USB · 可移动</div>
-          </div>
-          <div class="ly-piece pc-share" style="left: 50%; top: 42%; width: 46%">
-            <h4>提供磁盘</h4>
-            <div class="row"><small>对方地址</small><b>192.168.1.20:18765</b></div>
-            <div class="row"><small>传输</small><b>TCP</b></div>
-            <small>这台电脑不用安装 WinFsp</small>
+          <div class="ly-piece yd-hero-win">
+            <div class="yd-mock">
+              <div class="yd-shell">
+                <aside class="yd-sidebar">
+                  <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">显示磁盘</div></div></div>
+                  <nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+                  <div class="yd-side-foot">显示磁盘</div>
+                </aside>
+                <div class="yd-content">
+                  <div class="yd-page-head"><div><h1>显示磁盘</h1><p class="yd-lede">对方连上之后，资源管理器里会多出本地磁盘。</p></div><span class="yd-primary">停止并卸载</span></div>
+                  <div class="yd-stats">
+                    <div class="yd-stat"><div class="yd-stat-label">WinFsp</div><div class="yd-stat-value">已安装</div><div class="yd-stat-note">2.1</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">权限</div><div class="yd-stat-value">管理员</div><div class="yd-stat-note">可以挂载</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">监听</div><div class="yd-stat-value"><span class="yd-dot"></span>18765</div><div class="yd-stat-note">TCP 和 UDP</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">磁盘</div><div class="yd-stat-value">Z:、Y:</div><div class="yd-stat-note good">2 个卷</div></div>
+                  </div>
+                  <div class="yd-columns">
+                    <section class="yd-pane"><h2>已经挂上的盘</h2><ul class="yd-rows"><li><span class="yd-drive">Z:</span><span>YonderDisk-C</span></li><li><span class="yd-drive">Y:</span><span>YonderDisk-D</span></li></ul></section>
+                    <section class="yd-pane share"><h2>对方地址</h2><p>192.168.1.8:51234</p><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div></section>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece pc-cli" style="left: 4%; top: 6%; width: 68%">
-            <h4>diskmap-server</h4>
-            <div>--bind 0.0.0.0:18765</div>
-            <div>Mounted YonderDisk at Z:</div>
-            <div>Z:\C\ NTFS fixed Windows</div>
-          </div>
-          <div class="ly-piece pc-pc" style="left: 28%; top: 48%; width: 68%">
-            <h4>已经挂上的盘</h4>
-            <div class="row"><span class="letter">Z:</span> 本地磁盘 · 2 个卷</div>
-            <div class="row">C NTFS 固定 Windows</div>
+          <div class="ly-piece yd-hero-win">
+            <div class="yd-mock">
+              <div class="yd-shell">
+                <aside class="yd-sidebar">
+                  <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">提供磁盘</div></div></div>
+                  <nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+                  <div class="yd-side-foot">提供磁盘</div>
+                </aside>
+                <div class="yd-content">
+                  <div class="yd-page-head"><div><h1>提供磁盘</h1><p class="yd-lede">连上之后，对方可以浏览下面这些盘。这台电脑不用安装 WinFsp。</p></div><span class="yd-primary">连接</span></div>
+                  <div class="yd-stats">
+                    <div class="yd-stat"><div class="yd-stat-label">共享卷</div><div class="yd-stat-value">2</div><div class="yd-stat-note">固定盘和 U 盘</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">连接</div><div class="yd-stat-value">未连接</div><div class="yd-stat-note">—</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">传输</div><div class="yd-stat-value">TCP</div><div class="yd-stat-note">18765</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">写入</div><div class="yd-stat-value">允许</div><div class="yd-stat-note">可以写入</div></div>
+                  </div>
+                  <section class="yd-pane"><h2>将要共享的卷</h2><ul class="yd-rows"><li><span class="yd-drive">C:</span><span>Windows · NTFS · 固定</span></li><li><span class="yd-drive">D:</span><span>Data · NTFS · 固定</span></li></ul></section>
+                  <section class="yd-pane" style="margin-top:12px"><div class="yd-field" style="margin-top:0"><span class="yd-field-label">对方地址</span><div class="yd-field-box">192.168.1.20:18765</div></div><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div></section>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -212,62 +239,36 @@
           <h2 id="window-h">显示磁盘窗口</h2>
         </div>
         <div class="span-6 start-7">
-          <p>显示磁盘列出对方的卷，校验共享密钥，再把这些盘挂到此电脑。窗口默认每个卷一个盘符，卷标是 YonderDisk-C、YonderDisk-D。</p>
+          <p>显示磁盘在概览里监听端口、生成共享密钥，并在连接后把对方的盘挂到此电脑。窗口默认每个卷一个盘符，卷标是 YonderDisk-C、YonderDisk-D。</p>
           <a class="link" href="#steps">看挂载步骤</a>
         </div>
       </div>
-      <div class="ui app fill" role="img" aria-label="彼盘显示磁盘窗口：左侧是对方的卷，右侧是已经挂上的本地磁盘" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="待挂" data-work="挂载中" data-done="已挂上">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb"><img class="ui-brand" src="logo.png" alt="">彼盘 <i>/</i> <b>显示磁盘</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">18765</span></span>
+      <div class="yd-mock yd-mock--lg yd-mock--fill fill" role="img" aria-label="彼盘显示磁盘窗口：左侧导航，概览页已挂上 Z: 和 Y:">
+        <div class="yd-shell">
+          <aside class="yd-sidebar">
+            <div class="yd-brand">
+              <span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span>
+              <div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">显示磁盘</div></div>
             </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on">概览<em>2</em></span>
-                <span class="ui-win__nav">日志</span>
-                <span class="ui-win__nav">设置</span>
-                <span class="ui-win__label">角色</span>
-                <span class="ui-win__nav">显示磁盘</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>盘符</span><span>卷标</span><span>状态</span><span>类型</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">C</span><span class="ui-win__who">C:</span><span class="ui-win__sub">Windows · NTFS</span><span class="ui-win__st" data-st>待挂</span><span class="ui-win__age">固定</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">D</span><span class="ui-win__who">D:</span><span class="ui-win__sub">Data · NTFS</span><span class="ui-win__st" data-st>待挂</span><span class="ui-win__age">固定</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">E</span><span class="ui-win__who">E:</span><span class="ui-win__sub">USB · 可移动</span><span class="ui-win__st is-you" data-st>挂载中</span><span class="ui-win__age">U盘</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">F</span><span class="ui-win__who">F:</span><span class="ui-win__sub">Work · NTFS</span><span class="ui-win__st" data-st>待挂</span><span class="ui-win__age">固定</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">G</span><span class="ui-win__who">G:</span><span class="ui-win__sub">Media · NTFS</span><span class="ui-win__st is-done" data-st>已挂上</span><span class="ui-win__age">固定</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">H</span><span class="ui-win__who">H:</span><span class="ui-win__sub">Backup · NTFS</span><span class="ui-win__st is-done" data-st>已挂上</span><span class="ui-win__age">固定</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">I</span><span class="ui-win__who">I:</span><span class="ui-win__sub">Photos · NTFS</span><span class="ui-win__st" data-st>待挂</span><span class="ui-win__age">固定</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">J</span><span class="ui-win__who">J:</span><span class="ui-win__sub">Tools · NTFS</span><span class="ui-win__st" data-st>待挂</span><span class="ui-win__age">固定</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">K</span><span class="ui-win__who">K:</span><span class="ui-win__sub">Share · NTFS</span><span class="ui-win__st" data-st>待挂</span><span class="ui-win__age">固定</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">L</span><span class="ui-win__who">L:</span><span class="ui-win__sub">Archive · NTFS</span><span class="ui-win__st" data-st>待挂</span><span class="ui-win__age">固定</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">M</span><span class="ui-win__who">M:</span><span class="ui-win__sub">USB · 可移动</span><span class="ui-win__st" data-st>待挂</span><span class="ui-win__age">U盘</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">N</span><span class="ui-win__who">N:</span><span class="ui-win__sub">Cache · NTFS</span><span class="ui-win__st" data-st>待挂</span><span class="ui-win__age">固定</span></li>
-                </ul>
-              </div>
+            <nav class="yd-nav" aria-hidden="true"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+            <div class="yd-side-foot">显示磁盘</div>
+          </aside>
+          <main class="yd-content">
+            <div class="yd-page-head">
+              <div><h1>显示磁盘</h1><p class="yd-lede">对方连上之后，资源管理器里会多出本地磁盘。</p></div>
+              <span class="yd-primary">停止并卸载</span>
             </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-files" data-ui="files" data-reading="正在挂上第 {n} 个卷，共 {total} 个">
-            <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>2 个卷已挂上</span></div>
-            <ul class="ui-files__grid">
-              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="windows" src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-C</span><span class="ui-file__kind">Z: 本地磁盘</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="windows" src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-D</span><span class="ui-file__kind">Y: 本地磁盘</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-              <li class="ui-file"><span class="ui-file__icon"><img data-icon="windows" src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-E</span><span class="ui-file__kind">X: 本地磁盘</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-              <li class="ui-file"><span class="ui-file__icon"><img data-icon="windows" src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-F</span><span class="ui-file__kind">W: 本地磁盘</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-              <li class="ui-file"><span class="ui-file__icon"><img data-icon="windows" src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-G</span><span class="ui-file__kind">V: 本地磁盘</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-              <li class="ui-file"><span class="ui-file__icon"><img data-icon="windows" src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-H</span><span class="ui-file__kind">U: 本地磁盘</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-              <li class="ui-file"><span class="ui-file__icon"><img data-icon="windows" src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-I</span><span class="ui-file__kind">T: 本地磁盘</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-              <li class="ui-file"><span class="ui-file__icon"><img data-icon="windows" src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-J</span><span class="ui-file__kind">S: 本地磁盘</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-              <li class="ui-file"><span class="ui-file__icon"><img data-icon="windows" src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-K</span><span class="ui-file__kind">R: 本地磁盘</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-            </ul>
-          </div>
+            <div class="yd-stats">
+              <div class="yd-stat"><div class="yd-stat-label">WinFsp</div><div class="yd-stat-value">已安装</div><div class="yd-stat-note">2.1</div></div>
+              <div class="yd-stat"><div class="yd-stat-label">权限</div><div class="yd-stat-value">管理员</div><div class="yd-stat-note">可以挂载</div></div>
+              <div class="yd-stat"><div class="yd-stat-label">监听</div><div class="yd-stat-value"><span class="yd-dot"></span>18765</div><div class="yd-stat-note">TCP 和 UDP</div></div>
+              <div class="yd-stat"><div class="yd-stat-label">磁盘</div><div class="yd-stat-value">Z:、Y:</div><div class="yd-stat-note good">2 个卷</div></div>
+            </div>
+            <div class="yd-columns">
+              <section class="yd-pane"><h2>已经挂上的盘</h2><ul class="yd-rows"><li><span class="yd-drive">Z:</span><span>YonderDisk-C</span></li><li><span class="yd-drive">Y:</span><span>YonderDisk-D</span></li></ul><p class="yd-hint">新插上的 U 盘不会自动出现，需要停止再开始。</p></section>
+              <section class="yd-pane share"><h2>对方地址</h2><p>192.168.1.8:51234</p><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">preview-secret-value</div></div><p class="yd-hint">请在防火墙里放行入站 TCP 18765；开了 QUIC 再放行 UDP 18765。</p></section>
+            </div>
+          </main>
         </div>
       </div>
     </div>
@@ -276,28 +277,26 @@
   <section class="sc" data-big-scene="parts-lock-into-the-whole" data-big-scene-opts='{"hold":1}' style="--h: 1" id="lock" aria-labelledby="pl-h">
     <div class="sc__stage">
       <p class="pl__word" aria-hidden="true">18765</p>
-      <div class="pl__ui yd" data-ui role="img" aria-label="彼盘显示磁盘窗口，端口 18765，已经挂上本地磁盘">
-        <div class="pl__panel pl__bar"><b>彼盘</b> <span>显示磁盘</span> <span>端口 18765</span></div>
+      <div class="pl__ui yd-scene" data-ui role="img" aria-label="彼盘显示磁盘窗口：导航、概览四张卡、发给对方">
+        <div class="pl__panel pl__bar"><b>彼盘</b> <span>显示磁盘</span></div>
         <div class="pl__panel pl__side"><span class="on">概览</span><span>日志</span><span>设置</span></div>
         <div class="pl__panel pl__main">
-          <p class="pl__title">监听 <span class="pl__title-word">18765</span></p>
+          <p class="pl__title">显示磁盘 <span class="pl__title-word">18765</span></p>
           <div class="statrow">
-            <div class="stat"><small>WinFsp</small><b data-layer="1">2.1</b></div>
+            <div class="stat"><small>WinFsp</small><b data-layer="1">已安装</b></div>
             <div class="stat"><small>权限</small><b data-layer="1">管理员</b></div>
-            <div class="stat"><small>监听</small><b data-layer="2">TCP 和 UDP</b></div>
-            <div class="stat"><small>磁盘</small><b data-layer="3">Z: Y:</b></div>
+            <div class="stat"><small>监听</small><b data-layer="2">18765</b></div>
+            <div class="stat"><small>磁盘</small><b data-layer="3">Z:、Y:</b></div>
           </div>
           <div class="mounts" data-layer="3">
-            <div>Z: YonderDisk-C · 本地磁盘</div>
-            <div>Y: YonderDisk-D · 本地磁盘</div>
-            <div>C NTFS 固定 Windows</div>
-            <div>D NTFS 固定 Data</div>
+            <div><span class="yd-drive">Z:</span> YonderDisk-C</div>
+            <div><span class="yd-drive">Y:</span> YonderDisk-D</div>
           </div>
         </div>
         <div class="pl__panel pl__insp">
           <h4>发给对方</h4>
-          <div data-layer="2">192.168.1.20:18765</div>
-          <div data-layer="3">共享密钥已生成</div>
+          <div data-layer="2"><span class="yd-tag">局域网</span> 192.168.1.20:18765</div>
+          <div data-layer="3">共享密钥 · 复制连接信息</div>
         </div>
       </div>
       <div class="pl__spec">
@@ -324,17 +323,16 @@
           <h3>开始监听</h3>
           <p>显示磁盘确认 WinFsp 2.1，并以管理员打开。点开始监听后，窗口给出局域网地址、端口 18765 和共享密钥。</p>
           <div class="panel frame--lit">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px" data-ui-loop>
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">显示磁盘</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">安装 WinFsp 2.1</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">以管理员打开</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">开始监听 18765</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">放行 TCP 18765</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">复制连接信息</span></li>
-                </ul>
+            <div class="stage"><div class="at-rise fit to-edge" style="--fit-max:560px;--ax:24px;--ay:24px">
+              <div class="yd-mock" style="min-height:320px;border-radius:12px 12px 0 0;box-shadow:none;border:0">
+                <div class="yd-shell">
+                  <aside class="yd-sidebar" style="width:140px"><nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav></aside>
+                  <main class="yd-content" style="padding:16px">
+                    <div class="yd-page-head" style="margin-bottom:12px"><div><h1 style="font-size:18px">显示磁盘</h1></div><span class="yd-primary">开始监听</span></div>
+                    <div class="yd-stats" style="margin-bottom:12px;grid-template-columns:1fr 1fr"><div class="yd-stat"><div class="yd-stat-label">WinFsp</div><div class="yd-stat-value" style="font-size:18px">已安装</div></div><div class="yd-stat"><div class="yd-stat-label">权限</div><div class="yd-stat-value" style="font-size:18px">管理员</div></div></div>
+                    <section class="yd-pane share"><h2>发给对方</h2><div class="yd-addr"><span class="yd-tag">局域网</span><b>192.168.1.20:18765</b></div><div class="yd-field"><span class="yd-field-label">端口</span><div class="yd-field-box">18765</div></div></section>
+                  </main>
+                </div>
               </div>
             </div></div>
           </div>
@@ -344,16 +342,14 @@
           <h3>发送共享密钥</h3>
           <p>把地址和共享密钥发给提供磁盘那台电脑。密钥没有默认值，没有密钥时拒绝启动。</p>
           <div class="panel frame--lit">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:calc(100% - 180px)">
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">发给对方</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>1 of 4</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.25"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">复制局域网地址</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">复制共享密钥</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">确认端口 18765</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">发给提供磁盘</span></li>
-                </ul>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:calc(100% - 200px)">
+              <div class="yd-mock" style="background:transparent;border:0;box-shadow:none;overflow:visible">
+              <section class="yd-pane share">
+                <h2 style="margin:0 0 8px;font-size:14px;font-weight:600">发给对方</h2>
+                <div class="yd-addr"><span class="yd-tag">局域网</span><b>192.168.1.20:18765</b></div>
+                <div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">preview-secret-value</div><span class="yd-hint">由这一边生成，发给提供磁盘的那台电脑。</span></div>
+                <p class="yd-hint">复制连接信息</p>
+              </section>
               </div>
             </div></div>
           </div>
@@ -363,15 +359,13 @@
           <h3>连接并打开盘符</h3>
           <p>提供磁盘填对方地址和同一个共享密钥，点连接。显示磁盘的此电脑里出现本地磁盘。</p>
           <div class="panel frame--lit">
-            <div class="stage"><div class="at-right to-edge" style="--ax:32px;--ay:40px">
-              <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head"><div class="ui-title">提供磁盘</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 of 4 on</div></div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">TCP 传输</span><span class="ui-tg__sub">默认端口 18765</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="TCP 传输"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">允许写入</span><span class="ui-tg__sub">对方可以改文件</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="允许写入"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">共享固定盘和 U 盘</span><span class="ui-tg__sub">空光驱和网络驱动器跳过</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="共享固定盘和 U 盘"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">QUIC</span><span class="ui-tg__sub">同一端口的 UDP</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="QUIC"><i></i></button></li>
-                </ul>
+            <div class="stage"><div class="at-right to-edge" style="--ax:24px;--ay:24px">
+              <div class="yd-mock" style="min-height:280px;border-radius:12px 12px 0 0;box-shadow:none;border:0">
+                <main class="yd-content" style="padding:16px">
+                  <div class="yd-page-head" style="margin-bottom:12px"><div><h1 style="font-size:18px">提供磁盘</h1></div><span class="yd-primary">连接</span></div>
+                  <section class="yd-pane" style="margin-bottom:10px"><h2>将要共享的卷</h2><ul class="yd-rows"><li><span class="yd-drive">C:</span><span>Windows · NTFS · 固定</span></li><li><span class="yd-drive">D:</span><span>Data · NTFS · 固定</span></li></ul></section>
+                  <section class="yd-pane"><div class="yd-field"><span class="yd-field-label">对方地址</span><div class="yd-field-box">192.168.1.20:18765</div></div><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">preview-secret-value</div></div><div class="yd-choice on"><span class="yd-radio"></span><span><strong>TCP</strong></span></div></section>
+                </main>
               </div>
             </div></div>
           </div>
@@ -380,67 +374,51 @@
     </div>
   </section>
 
-  <section class="section g2" id="features" aria-labelledby="features-h">
+  <section class="section" id="features" aria-labelledby="features-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="features-h">磁盘共享的四项功能</h2>
-          <p>此电脑里是本地磁盘。路径检查会拒绝盘符、UNC 和 .. 。</p>
-        </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3>挂成本地盘符</h3>
-            <p>挂载使用 WinFsp.Disk。此电脑显示本地磁盘，磁盘管理器里不会出现新的物理盘。</p>
-            <div class="panel frame--lit">
-              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px">
-                <div class="ui ui-files" data-ui="files">
-                  <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>2 个本地磁盘</span></div>
-                  <ul class="ui-files__grid">
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-C</span><span class="ui-file__kind">Z:</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-D</span><span class="ui-file__kind">Y:</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk</span><span class="ui-file__kind">一个盘符</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-E</span><span class="ui-file__kind">X:</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-F</span><span class="ui-file__kind">W:</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></li>
-                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/windows.svg" alt=""></span><span class="ui-file__name">YonderDisk-G</span><span class="ui-file__kind">V:</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></li>
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3>校验共享密钥</h3>
-            <p>两边使用同一个密钥。密钥不对时，显示磁盘不挂盘，并继续等待下一次连接。</p>
-            <div class="panel frame--lit">
-              <div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:36px">
-                <div class="ui ui-panel ui-checks" data-ui="checklist">
-                  <div class="ui-checks__head"><div class="ui-title">握手</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 4</div></div>
-                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
-                  <ul class="ui-checks__list">
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">收到 hello</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">核对共享密钥</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">列出远程卷</span></li>
-                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">挂上本地磁盘</span></li>
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
+      <div class="section-head">
+        <h2 id="features-h">磁盘共享的四项功能</h2>
+        <p>此电脑里是本地磁盘。路径检查会拒绝盘符、UNC 和 .. 。</p>
       </div>
       <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>挂成本地盘符</h3>
+          <p>挂载使用 WinFsp.Disk。此电脑显示本地磁盘，磁盘管理器里不会出现新的物理盘。</p>
+          <div class="panel frame--lit">
+            <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:24px;--ay:32px">
+              <section class="yd-pane" style="background:#fff9f0;border:1px solid #e4d3b8;border-radius:12px;padding:16px;box-shadow:0 12px 32px -12px rgb(42 33 24 / 0.2)">
+                <h2 style="margin:0 0 8px;font-size:14px;font-weight:600">已经挂上的盘</h2>
+                <ul class="yd-rows"><li><span class="yd-drive">Z:</span><span>YonderDisk-C</span></li><li><span class="yd-drive">Y:</span><span>YonderDisk-D</span></li></ul>
+              </section>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>校验共享密钥</h3>
+          <p>两边使用同一个密钥。密钥不对时，显示磁盘不挂盘，并继续等待下一次连接。</p>
+          <div class="panel frame--lit">
+            <div class="stage"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:32px">
+              <section class="yd-pane share" style="background:#fff6ea;border:1px solid #e4d3b8;border-radius:12px;padding:16px">
+                <h2 style="margin:0 0 8px;font-size:14px;font-weight:600">正在等待提供磁盘的那台电脑</h2>
+                <p class="yd-hint">端口 18765</p>
+                <div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div>
+                <p class="yd-hint" style="color:#9c3418">共享密钥不一致。这条连接已拒绝，窗口继续等待。</p>
+              </section>
+            </div></div>
+          </div>
+        </article>
         <article class="card card--row card--open span-6">
           <h3>选择 TCP 或 QUIC</h3>
           <p>默认可走 TCP，也可走同一端口的 QUIC。QUIC 证书每次启动重新生成。</p>
           <div class="panel frame--lit">
-            <div class="stage"><div class="at-right to-edge" style="--ax:32px;--ay:36px">
-              <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head"><div class="ui-title">传输</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>2 of 3 on</div></div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">TCP</span><span class="ui-tg__sub">入站 18765</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="TCP"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">QUIC</span><span class="ui-tg__sub">同一端口的 UDP</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="QUIC"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">核对证书指纹</span><span class="ui-tg__sub">可选，重启后指纹会变</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="核对证书指纹"><i></i></button></li>
-                </ul>
-              </div>
+            <div class="stage"><div class="at-right to-edge" style="--ax:24px;--ay:32px">
+              <section class="yd-pane" style="background:#fff9f0;border:1px solid #e4d3b8;border-radius:12px;padding:16px">
+                <h2 style="margin:0 0 10px;font-size:14px;font-weight:600">设置 · 协议</h2>
+                <div class="yd-choice on"><span class="yd-radio"></span><span><strong>TCP 和 QUIC</strong></span></div>
+                <div class="yd-choice"><span class="yd-radio"></span><span><strong>仅 TCP</strong></span></div>
+                <div class="yd-choice"><span class="yd-radio"></span><span><strong>仅 QUIC</strong></span></div>
+                <p class="yd-hint">端口 18765</p>
+              </section>
             </div></div>
           </div>
         </article>
@@ -448,17 +426,12 @@
           <h3>拦住越界路径</h3>
           <p>远程路径不能带盘符、UNC 或 .. ，也不能穿过 junction 或符号链接。</p>
           <div class="panel frame--lit">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:36px">
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">路径检查</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 5</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.8"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">拒绝盘符和 UNC</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">拒绝 .. 和空段</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">拒绝保留设备名</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">不跟随重解析点</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">写入先落临时文件</span></li>
-                </ul>
+            <div class="stage"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:32px">
+              <div class="yd-mock" style="min-height:220px;border:0;box-shadow:none;background:transparent">
+                <div style="padding:4px 0"><h2 style="margin:0 0 10px;font-size:14px;font-weight:600">日志</h2>
+                  <div class="yd-log-row"><span class="time">12:01:02</span><span class="yd-tag">连接</span><span class="bad">共享密钥不一致。这条连接已拒绝，窗口继续等待。</span></div>
+                  <div class="yd-log-row"><span class="time">12:00:58</span><span class="yd-tag">监听</span><span>开始监听 18765</span></div>
+                </div>
               </div>
             </div></div>
           </div>
@@ -467,9 +440,9 @@
     </div>
   </section>
 
-  <section class="section statement" id="claim" data-moment="liquid-type" aria-labelledby="claim-h">
+  <section class="section statement" id="claim" aria-labelledby="claim-h">
     <div class="wrap">
-      <h2 id="claim-h" class="claim-line mo-lt__type">挂成此电脑的本地磁盘</h2>
+      <h2 id="claim-h" class="claim-line">挂成此电脑的本地磁盘</h2>
       <p class="t-lead">资源管理器里看到的是盘符。对方的 C: 不会挂成这边的 C:。</p>
     </div>
   </section>
@@ -480,27 +453,47 @@
         <h2 id="link-h">两台电脑的连接</h2>
         <p>提供磁盘连出去，显示磁盘监听。一条连接承载全部文件调用。窗口只列出局域网地址。</p>
       </div>
-      <div class="grid fill">
-        <div class="span-5">
-          <ul class="rows">
-            <li><span class="rows__name">提供磁盘</span><span class="rows__value">列出固定盘和 U 盘</span></li>
-            <li><span class="rows__name">显示磁盘</span><span class="rows__value">监听 18765 并挂载</span></li>
-            <li><span class="rows__name">共享密钥</span><span class="rows__value">两边同一个</span></li>
-            <li><span class="rows__name">命令行</span><span class="rows__value">diskmap-client / server</span></li>
-          </ul>
-          <p><img class="ic ic-24" src="assets/icons/windows.svg" alt="Windows" width="24" height="24"> Windows x64　<img class="ic ic-24 ic-ink" src="assets/icons/rust.svg" alt="Rust" width="24" height="24"> Rust　<img class="ic ic-24 ic-ink" src="assets/icons/github.svg" alt="GitHub" width="24" height="24"> GitHub</p>
+      <div class="yd-link-pair">
+        <div class="yd-mock" role="img" aria-label="提供磁盘窗口：列出本机卷，填写对方地址和共享密钥">
+          <div class="yd-shell">
+            <aside class="yd-sidebar">
+              <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">提供磁盘</div></div></div>
+              <nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+              <div class="yd-side-foot">提供磁盘</div>
+            </aside>
+            <div class="yd-content">
+              <div class="yd-page-head"><div><h1>提供磁盘</h1><p class="yd-lede">连上之后，对方可以浏览下面这些盘。</p></div><span class="yd-primary">连接</span></div>
+              <div class="yd-stats">
+                <div class="yd-stat"><div class="yd-stat-label">共享卷</div><div class="yd-stat-value">2</div><div class="yd-stat-note">固定盘和 U 盘</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">连接</div><div class="yd-stat-value">未连接</div><div class="yd-stat-note">—</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">传输</div><div class="yd-stat-value">TCP</div><div class="yd-stat-note">18765</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">写入</div><div class="yd-stat-value">允许</div><div class="yd-stat-note">可以写入</div></div>
+              </div>
+              <section class="yd-pane"><h2>将要共享的卷</h2><ul class="yd-rows"><li><span class="yd-drive">C:</span><span>Windows · NTFS · 固定</span></li><li><span class="yd-drive">D:</span><span>Data · NTFS · 固定</span></li></ul></section>
+              <section class="yd-pane" style="margin-top:12px"><div class="yd-field" style="margin-top:0"><span class="yd-field-label">对方地址</span><div class="yd-field-box">192.168.1.20:18765</div></div><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div></section>
+            </div>
+          </div>
         </div>
-        <div class="panel span-6 start-7 frame--lit">
-          <div class="dg" data-diagram>
-            <script type="application/json">
-            {
-              "layout": "sync",
-              "alt": "提供磁盘和显示磁盘通过共享密钥和端口 18765 连接。",
-              "left": { "label": "提供磁盘", "icon": "windows", "meta": "client", "rows": [ { "label": "C:", "meta": "Windows" }, { "label": "D:", "meta": "Data" }, { "label": "E:", "meta": "USB" } ] },
-              "link": { "label": "18765", "icon": "ui:refresh-cw" },
-              "right": { "label": "显示磁盘", "icon": "windows", "meta": "WinFsp", "rows": [ { "label": "Z:", "meta": "YonderDisk-C" }, { "label": "Y:", "meta": "YonderDisk-D" }, { "label": "X:", "meta": "YonderDisk-E" } ] }
-            }
-            </script>
+        <div class="yd-mock" role="img" aria-label="显示磁盘窗口：监听 18765，已经挂上 Z: 和 Y:">
+          <div class="yd-shell">
+            <aside class="yd-sidebar">
+              <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">显示磁盘</div></div></div>
+              <nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+              <div class="yd-side-foot">显示磁盘</div>
+            </aside>
+            <div class="yd-content">
+              <div class="yd-page-head"><div><h1>显示磁盘</h1><p class="yd-lede">对方连上之后，资源管理器里会多出本地磁盘。</p></div><span class="yd-primary">停止并卸载</span></div>
+              <div class="yd-stats">
+                <div class="yd-stat"><div class="yd-stat-label">WinFsp</div><div class="yd-stat-value">已安装</div><div class="yd-stat-note">2.1</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">权限</div><div class="yd-stat-value">管理员</div><div class="yd-stat-note">可以挂载</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">监听</div><div class="yd-stat-value"><span class="yd-dot"></span>18765</div><div class="yd-stat-note">TCP 和 UDP</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">磁盘</div><div class="yd-stat-value">Z:、Y:</div><div class="yd-stat-note good">2 个卷</div></div>
+              </div>
+              <div class="yd-columns">
+                <section class="yd-pane"><h2>已经挂上的盘</h2><ul class="yd-rows"><li><span class="yd-drive">Z:</span><span>YonderDisk-C</span></li><li><span class="yd-drive">Y:</span><span>YonderDisk-D</span></li></ul></section>
+                <section class="yd-pane share"><h2>对方地址</h2><p>192.168.1.8:51234</p><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div></section>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -562,5 +555,12 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script type="module" src="assets/scenes/scenes.js"></script>
+<script>
+document.querySelectorAll(".lang-switch a").forEach((link) => {
+  link.addEventListener("click", () => {
+    if (location.hash) link.href = link.getAttribute("href").split("#")[0] + location.hash;
+  });
+});
+</script>
 </body>
 </html>

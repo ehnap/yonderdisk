@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YonderDisk: Windows LAN disk sharing</title>
+<meta name="description" content="YonderDisk mounts one Windows PC's fixed disks and USB drives on another PC on the same LAN, under This PC, as local disks. Default port 18765.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YonderDisk: Windows LAN disk sharing">
+<meta property="og:description" content="Two Windows PCs share disks on a LAN. This PC shows drive letters, not a network location.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.png" type="image/png">
+<meta name="theme-color" content="#f4ebd9">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="canonical" href="https://ehnap.github.io/yonderdisk/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://ehnap.github.io/yonderdisk/">
+<link rel="alternate" hreflang="en" href="https://ehnap.github.io/yonderdisk/en.html">
+<link rel="alternate" hreflang="x-default" href="https://ehnap.github.io/yonderdisk/">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f4ebd9; --p-surface: #eaddc6; --p-ink: #2a2118; --p-muted: #6d5b48;
+  --p-accent: #e07a2f; --p-accent-ink: #111111; --p-action: #e07a2f; --p-action-ink: #111111;
+  --p-inv-bg: #2a2118; --p-inv-surface: #362d23; --p-inv-ink: #f4ebd9; --p-inv-muted: #a19789;
+  --p-inv-accent: #e07a2f; --p-inv-accent-ink: #111111; --p-inv-action: #e07a2f; --p-inv-action-ink: #111111;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-text: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.03em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/yonderdisk/mock.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/scenes/scenes.css">
+<link rel="stylesheet" href="assets/scenes/parts-lock-into-the-whole/scene.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
+<style>
+  .ly-collage { container-type: inline-size; }
+  .hero--triptych .ly-collage { height: auto; align-self: center; aspect-ratio: 3 / 2; }
+  .ly-collage.is-cycling > .ly-collage__set { transition-duration: .28s; }
+  .ly-collage .yd-hero-win {
+    left: 0; top: 0; width: 100%; height: 100%;
+    padding: 0; background: #f4ebd9; border-radius: 12px;
+  }
+  .ly-collage .yd-hero-win .yd-mock {
+    width: 100%; height: 100%; border: 0; border-radius: inherit; box-shadow: none;
+  }
+  .ly-collage .yd-hero-win .yd-content { padding: 16px 18px; overflow: hidden; }
+  .ly-collage .yd-hero-win .yd-page-head { margin-bottom: 12px; }
+  .ly-collage .yd-hero-win .yd-page-head h1 { font-size: 18px; }
+  .ly-collage .yd-hero-win .yd-stat-value { font-size: 16px; }
+  .ly-collage .yd-hero-win .yd-stats { margin-bottom: 10px; gap: 8px; }
+  .ly-collage .yd-hero-win .yd-role-page { height: 100%; padding: 18px 20px; }
+  .ly-collage .yd-hero-win .yd-role-center { margin-top: 16px; }
+  .ly-collage .yd-hero-win .yd-sidebar { width: 148px; }
+  #steps .panel, #features .panel { --p-h: 220px; max-height: 260px; }
+  main > #features,
+  main > #claim,
+  main > #link {
+    height: auto;
+    min-height: 0;
+  }
+  main > #link { padding: 88px 0 72px; }
+  main > #link > .wrap { height: auto; }
+  main > #features { padding: 88px 0 40px; }
+  main > #claim { padding: 48px 0 72px; }
+  main > #features > .wrap,
+  main > #claim > .wrap { height: auto; justify-content: flex-start; }
+  #features .grid { row-gap: 24px; }
+  .claim-line {
+    font: var(--display-weight) clamp(36px, 4.4vw, 64px)/1.22 var(--font-display);
+    letter-spacing: var(--display-tracking);
+    max-width: 14em;
+  }
+  #claim .t-lead { margin-top: 16px; max-width: 28em; }
+  .yd-link-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .yd-link-pair .yd-mock { height: auto; min-height: 0; }
+  .yd-link-pair .yd-shell { height: auto; min-height: 0; }
+  .yd-link-pair .yd-content { overflow: hidden; padding: 16px 18px; }
+  .yd-link-pair .yd-sidebar { width: 148px; }
+  .yd-link-pair .yd-page-head h1 { font-size: 18px; }
+  .yd-link-pair .yd-stat-value { font-size: 16px; }
+  .yd-link-pair .yd-stats { gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 1023px) {
+    .hero--triptych .ly-collage { aspect-ratio: 4 / 3; width: 100%; }
+    .yd-link-pair { grid-template-columns: minmax(0, 1fr); }
+  }
+  .nav__logo img, .footer .nav__logo img { width: 28px; height: 28px; border-radius: 7px; }
+  .lang-switch { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+  .lang-switch a { color: var(--muted); text-decoration: none; }
+  .lang-switch a[aria-current="page"] { color: var(--ink); }
+  .lang-switch a:hover, .lang-switch a:focus-visible { color: var(--ink); }
+  @media (max-width: 639px) {
+    .nav:not(.is-open) .nav__actions .lang-switch { display: inline-flex; }
+    .nav.is-open .nav__actions .lang-switch { justify-content: center; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #faq { --h: 2; }
+  }
+</style>
+</head>
+<!-- type: software
+     deal: hero triptych, palette client warm paper (soot-pale-lime clashed with 彼盘 window), type familjen,
+     nav-centre (nav-mega re-dealt: one product), footer-columns, close-type, rhythm space, buttons arrow,
+     mark client logo, ground sage, scene parts-lock-into-the-whole,
+     moments liquid-type on claim, line-carries-colour on faq
+     grounds: steps bg-band, faq bg-halo -->
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="logo.png" alt="" width="28" height="28">YonderDisk</a>
+    <nav class="nav__links" aria-label="Page">
+      <div class="nav__item"><a class="nav__link" href="#window">Window</a></div>
+      <div class="nav__item"><a class="nav__link" href="#steps">Steps</a></div>
+      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
+      <div class="nav__item"><a class="nav__link" href="#link">Link</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="index.html" hreflang="zh-CN">中文</a>
+        <a href="en.html" hreflang="en" aria-current="page">EN</a>
+      </nav>
+      <a class="btn btn--primary" href="https://github.com/ehnap/yonderdisk">Get source<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Windows LAN disk sharing</h1>
+        <p class="hero__lead">Mount them on the other PC under This PC, as local disks. Port 18765.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="YonderDisk windows: choose a role, Display Disk mounted, and Provide Disk ready to connect">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece yd-hero-win">
+            <div class="yd-mock">
+              <div class="yd-role-page">
+                <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">YonderDisk</div></div></div>
+                <div class="yd-role-center">
+                  <h1>这台电脑是哪一边？</h1>
+                  <p class="yd-lede">两台电脑各开一次，各选一边。共享密钥由显示磁盘那边生成，提供磁盘这边填进去。</p>
+                  <div class="yd-role-grid">
+                    <div class="yd-role-card"><h2>提供磁盘</h2><p>磁盘在这台电脑上。</p><ul><li>不用安装 WinFsp</li><li>不用管理员</li><li>连上之后，对方可以浏览列出的盘</li></ul></div>
+                    <div class="yd-role-card"><h2>显示磁盘</h2><p>磁盘要出现在这台电脑上。</p><ul><li>需要安装 WinFsp 2.1</li><li>需要管理员</li><li>对方的盘会显示为本地磁盘</li></ul></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece yd-hero-win">
+            <div class="yd-mock">
+              <div class="yd-shell">
+                <aside class="yd-sidebar">
+                  <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">显示磁盘</div></div></div>
+                  <nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+                  <div class="yd-side-foot">显示磁盘</div>
+                </aside>
+                <div class="yd-content">
+                  <div class="yd-page-head"><div><h1>显示磁盘</h1><p class="yd-lede">对方连上之后，资源管理器里会多出本地磁盘。</p></div><span class="yd-primary">停止并卸载</span></div>
+                  <div class="yd-stats">
+                    <div class="yd-stat"><div class="yd-stat-label">WinFsp</div><div class="yd-stat-value">已安装</div><div class="yd-stat-note">2.1</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">权限</div><div class="yd-stat-value">管理员</div><div class="yd-stat-note">可以挂载</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">监听</div><div class="yd-stat-value"><span class="yd-dot"></span>18765</div><div class="yd-stat-note">TCP 和 UDP</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">磁盘</div><div class="yd-stat-value">Z:、Y:</div><div class="yd-stat-note good">2 个卷</div></div>
+                  </div>
+                  <div class="yd-columns">
+                    <section class="yd-pane"><h2>已经挂上的盘</h2><ul class="yd-rows"><li><span class="yd-drive">Z:</span><span>YonderDisk-C</span></li><li><span class="yd-drive">Y:</span><span>YonderDisk-D</span></li></ul></section>
+                    <section class="yd-pane share"><h2>对方地址</h2><p>192.168.1.8:51234</p><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div></section>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece yd-hero-win">
+            <div class="yd-mock">
+              <div class="yd-shell">
+                <aside class="yd-sidebar">
+                  <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">提供磁盘</div></div></div>
+                  <nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+                  <div class="yd-side-foot">提供磁盘</div>
+                </aside>
+                <div class="yd-content">
+                  <div class="yd-page-head"><div><h1>提供磁盘</h1><p class="yd-lede">连上之后，对方可以浏览下面这些盘。这台电脑不用安装 WinFsp。</p></div><span class="yd-primary">连接</span></div>
+                  <div class="yd-stats">
+                    <div class="yd-stat"><div class="yd-stat-label">共享卷</div><div class="yd-stat-value">2</div><div class="yd-stat-note">固定盘和 U 盘</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">连接</div><div class="yd-stat-value">未连接</div><div class="yd-stat-note">—</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">传输</div><div class="yd-stat-value">TCP</div><div class="yd-stat-note">18765</div></div>
+                    <div class="yd-stat"><div class="yd-stat-label">写入</div><div class="yd-stat-value">允许</div><div class="yd-stat-note">可以写入</div></div>
+                  </div>
+                  <section class="yd-pane"><h2>将要共享的卷</h2><ul class="yd-rows"><li><span class="yd-drive">C:</span><span>Windows · NTFS · 固定</span></li><li><span class="yd-drive">D:</span><span>Data · NTFS · 固定</span></li></ul></section>
+                  <section class="yd-pane" style="margin-top:12px"><div class="yd-field" style="margin-top:0"><span class="yd-field-label">对方地址</span><div class="yd-field-box">192.168.1.20:18765</div></div><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div></section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="https://github.com/ehnap/yonderdisk">Get source<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    </div></div>
+  </section>
+
+  <section class="section" id="window" aria-labelledby="window-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="window-h">Display Disk window</h2>
+        </div>
+        <div class="span-6 start-7">
+          <p>Display Disk listens, creates the shared key, and mounts the other PC's disks on This PC after the connection. By default each volume gets its own letter, with labels YonderDisk-C and YonderDisk-D.</p>
+          <a class="link" href="#steps">See the mount steps</a>
+        </div>
+      </div>
+      <div class="yd-mock yd-mock--lg yd-mock--fill fill" role="img" aria-label="YonderDisk Display Disk window: sidebar, overview with Z: and Y: mounted">
+        <div class="yd-shell">
+          <aside class="yd-sidebar">
+            <div class="yd-brand">
+              <span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span>
+              <div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">显示磁盘</div></div>
+            </div>
+            <nav class="yd-nav" aria-hidden="true"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+            <div class="yd-side-foot">显示磁盘</div>
+          </aside>
+          <main class="yd-content">
+            <div class="yd-page-head">
+              <div><h1>显示磁盘</h1><p class="yd-lede">对方连上之后，资源管理器里会多出本地磁盘。</p></div>
+              <span class="yd-primary">停止并卸载</span>
+            </div>
+            <div class="yd-stats">
+              <div class="yd-stat"><div class="yd-stat-label">WinFsp</div><div class="yd-stat-value">已安装</div><div class="yd-stat-note">2.1</div></div>
+              <div class="yd-stat"><div class="yd-stat-label">权限</div><div class="yd-stat-value">管理员</div><div class="yd-stat-note">可以挂载</div></div>
+              <div class="yd-stat"><div class="yd-stat-label">监听</div><div class="yd-stat-value"><span class="yd-dot"></span>18765</div><div class="yd-stat-note">TCP 和 UDP</div></div>
+              <div class="yd-stat"><div class="yd-stat-label">磁盘</div><div class="yd-stat-value">Z:、Y:</div><div class="yd-stat-note good">2 个卷</div></div>
+            </div>
+            <div class="yd-columns">
+              <section class="yd-pane"><h2>已经挂上的盘</h2><ul class="yd-rows"><li><span class="yd-drive">Z:</span><span>YonderDisk-C</span></li><li><span class="yd-drive">Y:</span><span>YonderDisk-D</span></li></ul><p class="yd-hint">新插上的 U 盘不会自动出现，需要停止再开始。</p></section>
+              <section class="yd-pane share"><h2>对方地址</h2><p>192.168.1.8:51234</p><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">preview-secret-value</div></div><p class="yd-hint">请在防火墙里放行入站 TCP 18765；开了 QUIC 再放行 UDP 18765。</p></section>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc" data-big-scene="parts-lock-into-the-whole" data-big-scene-opts='{"hold":1}' style="--h: 1" id="lock" aria-labelledby="pl-h">
+    <div class="sc__stage">
+      <p class="pl__word" aria-hidden="true">18765</p>
+      <div class="pl__ui yd-scene" data-ui role="img" aria-label="YonderDisk Display Disk window: navigation, four overview cards, and the share panel">
+        <div class="pl__panel pl__bar"><b>彼盘</b> <span>显示磁盘</span></div>
+        <div class="pl__panel pl__side"><span class="on">概览</span><span>日志</span><span>设置</span></div>
+        <div class="pl__panel pl__main">
+          <p class="pl__title">显示磁盘 <span class="pl__title-word">18765</span></p>
+          <div class="statrow">
+            <div class="stat"><small>WinFsp</small><b data-layer="1">已安装</b></div>
+            <div class="stat"><small>权限</small><b data-layer="1">管理员</b></div>
+            <div class="stat"><small>监听</small><b data-layer="2">18765</b></div>
+            <div class="stat"><small>磁盘</small><b data-layer="3">Z:、Y:</b></div>
+          </div>
+          <div class="mounts" data-layer="3">
+            <div><span class="yd-drive">Z:</span> YonderDisk-C</div>
+            <div><span class="yd-drive">Y:</span> YonderDisk-D</div>
+          </div>
+        </div>
+        <div class="pl__panel pl__insp">
+          <h4>发给对方</h4>
+          <div data-layer="2"><span class="yd-tag">局域网</span> 192.168.1.20:18765</div>
+          <div data-layer="3">共享密钥 · 复制连接信息</div>
+        </div>
+      </div>
+      <div class="pl__spec">
+        <h2 id="pl-h">Four panels of the YonderDisk window</h2>
+        <dl>
+          <div><dt>Port</dt><dd>18765</dd></div>
+          <div><dt>WinFsp</dt><dd>2.1</dd></div>
+          <div><dt>Transport</dt><dd>TCP and QUIC</dd></div>
+          <div><dt>Drive letter</dt><dd>From Z backwards</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-band" id="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="steps-h">Mount in 3 steps</h2>
+        <p>Open YonderDisk on both PCs and pick a side on each. Display Disk creates the shared key.</p>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <span class="step-num">1</span>
+          <h3>Start listening</h3>
+          <p>On Display Disk, confirm WinFsp 2.1 and open the app as Administrator. After Start listening, the window shows the LAN address, port 18765, and the shared key.</p>
+          <div class="panel frame--lit">
+            <div class="stage"><div class="at-rise fit to-edge" style="--fit-max:560px;--ax:24px;--ay:24px">
+              <div class="yd-mock" style="min-height:320px;border-radius:12px 12px 0 0;box-shadow:none;border:0">
+                <div class="yd-shell">
+                  <aside class="yd-sidebar" style="width:140px"><nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav></aside>
+                  <main class="yd-content" style="padding:16px">
+                    <div class="yd-page-head" style="margin-bottom:12px"><div><h1 style="font-size:18px">显示磁盘</h1></div><span class="yd-primary">开始监听</span></div>
+                    <div class="yd-stats" style="margin-bottom:12px;grid-template-columns:1fr 1fr"><div class="yd-stat"><div class="yd-stat-label">WinFsp</div><div class="yd-stat-value" style="font-size:18px">已安装</div></div><div class="yd-stat"><div class="yd-stat-label">权限</div><div class="yd-stat-value" style="font-size:18px">管理员</div></div></div>
+                    <section class="yd-pane share"><h2>发给对方</h2><div class="yd-addr"><span class="yd-tag">局域网</span><b>192.168.1.20:18765</b></div><div class="yd-field"><span class="yd-field-label">端口</span><div class="yd-field-box">18765</div></div></section>
+                  </main>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">2</span>
+          <h3>Send the shared key</h3>
+          <p>Send the address and shared key to the Provide Disk PC. The key has no default. Startup refuses to run without one.</p>
+          <div class="panel frame--lit">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:calc(100% - 200px)">
+              <div class="yd-mock" style="background:transparent;border:0;box-shadow:none;overflow:visible">
+              <section class="yd-pane share">
+                <h2 style="margin:0 0 8px;font-size:14px;font-weight:600">发给对方</h2>
+                <div class="yd-addr"><span class="yd-tag">局域网</span><b>192.168.1.20:18765</b></div>
+                <div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">preview-secret-value</div><span class="yd-hint">由这一边生成，发给提供磁盘的那台电脑。</span></div>
+                <p class="yd-hint">复制连接信息</p>
+              </section>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">3</span>
+          <h3>Connect and open the drive</h3>
+          <p>On Provide Disk, enter the other PC's address and the same shared key, then click Connect. This PC on Display Disk shows local disks.</p>
+          <div class="panel frame--lit">
+            <div class="stage"><div class="at-right to-edge" style="--ax:24px;--ay:24px">
+              <div class="yd-mock" style="min-height:280px;border-radius:12px 12px 0 0;box-shadow:none;border:0">
+                <main class="yd-content" style="padding:16px">
+                  <div class="yd-page-head" style="margin-bottom:12px"><div><h1 style="font-size:18px">提供磁盘</h1></div><span class="yd-primary">连接</span></div>
+                  <section class="yd-pane" style="margin-bottom:10px"><h2>将要共享的卷</h2><ul class="yd-rows"><li><span class="yd-drive">C:</span><span>Windows · NTFS · 固定</span></li><li><span class="yd-drive">D:</span><span>Data · NTFS · 固定</span></li></ul></section>
+                  <section class="yd-pane"><div class="yd-field"><span class="yd-field-label">对方地址</span><div class="yd-field-box">192.168.1.20:18765</div></div><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">preview-secret-value</div></div><div class="yd-choice on"><span class="yd-radio"></span><span><strong>TCP</strong></span></div></section>
+                </main>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-h">Four disk-sharing features</h2>
+        <p>This PC shows local disks. Path checks reject drive letters, UNC paths, and ...</p>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Mount as local letters</h3>
+          <p>Mounts use WinFsp.Disk. This PC shows local disks. Disk Management does not gain a new physical disk.</p>
+          <div class="panel frame--lit">
+            <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:24px;--ay:32px">
+              <section class="yd-pane" style="background:#fff9f0;border:1px solid #e4d3b8;border-radius:12px;padding:16px;box-shadow:0 12px 32px -12px rgb(42 33 24 / 0.2)">
+                <h2 style="margin:0 0 8px;font-size:14px;font-weight:600">已经挂上的盘</h2>
+                <ul class="yd-rows"><li><span class="yd-drive">Z:</span><span>YonderDisk-C</span></li><li><span class="yd-drive">Y:</span><span>YonderDisk-D</span></li></ul>
+              </section>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Check the shared key</h3>
+          <p>Both sides use the same key. If the key is wrong, Display Disk does not mount and keeps waiting for the next connection.</p>
+          <div class="panel frame--lit">
+            <div class="stage"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:32px">
+              <section class="yd-pane share" style="background:#fff6ea;border:1px solid #e4d3b8;border-radius:12px;padding:16px">
+                <h2 style="margin:0 0 8px;font-size:14px;font-weight:600">正在等待提供磁盘的那台电脑</h2>
+                <p class="yd-hint">端口 18765</p>
+                <div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div>
+                <p class="yd-hint" style="color:#9c3418">共享密钥不一致。这条连接已拒绝，窗口继续等待。</p>
+              </section>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Choose TCP or QUIC</h3>
+          <p>TCP is available by default. QUIC can use the same port. The QUIC certificate is generated again on every start.</p>
+          <div class="panel frame--lit">
+            <div class="stage"><div class="at-right to-edge" style="--ax:24px;--ay:32px">
+              <section class="yd-pane" style="background:#fff9f0;border:1px solid #e4d3b8;border-radius:12px;padding:16px">
+                <h2 style="margin:0 0 10px;font-size:14px;font-weight:600">设置 · 协议</h2>
+                <div class="yd-choice on"><span class="yd-radio"></span><span><strong>TCP 和 QUIC</strong></span></div>
+                <div class="yd-choice"><span class="yd-radio"></span><span><strong>仅 TCP</strong></span></div>
+                <div class="yd-choice"><span class="yd-radio"></span><span><strong>仅 QUIC</strong></span></div>
+                <p class="yd-hint">端口 18765</p>
+              </section>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Block out-of-bounds paths</h3>
+          <p>Remote paths cannot carry a drive letter, a UNC prefix, or .., and they cannot walk through a junction or symlink.</p>
+          <div class="panel frame--lit">
+            <div class="stage"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:32px">
+              <div class="yd-mock" style="min-height:220px;border:0;box-shadow:none;background:transparent">
+                <div style="padding:4px 0"><h2 style="margin:0 0 10px;font-size:14px;font-weight:600">日志</h2>
+                  <div class="yd-log-row"><span class="time">12:01:02</span><span class="yd-tag">连接</span><span class="bad">共享密钥不一致。这条连接已拒绝，窗口继续等待。</span></div>
+                  <div class="yd-log-row"><span class="time">12:00:58</span><span class="yd-tag">监听</span><span>开始监听 18765</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="claim" aria-labelledby="claim-h">
+    <div class="wrap">
+      <h2 id="claim-h" class="claim-line">Local disks under This PC</h2>
+      <p class="t-lead">File Explorer shows drive letters. The other PC's C: does not become this PC's C:.</p>
+    </div>
+  </section>
+
+  <section class="section" id="link" aria-labelledby="link-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="link-h">The link between two PCs</h2>
+        <p>Provide Disk connects out. Display Disk listens. One connection carries every file call. The window lists LAN addresses only.</p>
+      </div>
+      <div class="yd-link-pair">
+        <div class="yd-mock" role="img" aria-label="Provide Disk window: local volumes, peer address, and shared key">
+          <div class="yd-shell">
+            <aside class="yd-sidebar">
+              <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">提供磁盘</div></div></div>
+              <nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+              <div class="yd-side-foot">提供磁盘</div>
+            </aside>
+            <div class="yd-content">
+              <div class="yd-page-head"><div><h1>提供磁盘</h1><p class="yd-lede">连上之后，对方可以浏览下面这些盘。</p></div><span class="yd-primary">连接</span></div>
+              <div class="yd-stats">
+                <div class="yd-stat"><div class="yd-stat-label">共享卷</div><div class="yd-stat-value">2</div><div class="yd-stat-note">固定盘和 U 盘</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">连接</div><div class="yd-stat-value">未连接</div><div class="yd-stat-note">—</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">传输</div><div class="yd-stat-value">TCP</div><div class="yd-stat-note">18765</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">写入</div><div class="yd-stat-value">允许</div><div class="yd-stat-note">可以写入</div></div>
+              </div>
+              <section class="yd-pane"><h2>将要共享的卷</h2><ul class="yd-rows"><li><span class="yd-drive">C:</span><span>Windows · NTFS · 固定</span></li><li><span class="yd-drive">D:</span><span>Data · NTFS · 固定</span></li></ul></section>
+              <section class="yd-pane" style="margin-top:12px"><div class="yd-field" style="margin-top:0"><span class="yd-field-label">对方地址</span><div class="yd-field-box">192.168.1.20:18765</div></div><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div></section>
+            </div>
+          </div>
+        </div>
+        <div class="yd-mock" role="img" aria-label="Display Disk window: listening on 18765, Z: and Y: mounted">
+          <div class="yd-shell">
+            <aside class="yd-sidebar">
+              <div class="yd-brand"><span class="yd-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><ellipse cx="20.5" cy="14.2" rx="7.2" ry="2.7" fill="#A84E16"/><path d="M13.3 7.2v7c0 1.5 3.2 2.7 7.2 2.7s7.2-1.2 7.2-2.7v-7" fill="#A84E16"/><ellipse cx="20.5" cy="7.2" rx="7.2" ry="2.7" fill="#A84E16"/><ellipse cx="20.5" cy="13.4" rx="6.2" ry="2.3" fill="#E8B07A"/><path d="M14.3 7.4v6c0 1.27 2.78 2.3 6.2 2.3s6.2-1.03 6.2-2.3v-6" fill="#E8B07A"/><ellipse cx="20.5" cy="7.4" rx="6.2" ry="2.3" fill="#FFDCB8"/><ellipse cx="12.2" cy="24.2" rx="9.2" ry="3.4" fill="#A84E16"/><path d="M3 14.6v9.6c0 1.88 4.12 3.4 9.2 3.4s9.2-1.52 9.2-3.4v-9.6" fill="#A84E16"/><ellipse cx="12.2" cy="14.6" rx="9.2" ry="3.4" fill="#A84E16"/><ellipse cx="12.2" cy="23.2" rx="8.2" ry="3" fill="#FFF6E8"/><path d="M4 14.8v8.4c0 1.66 3.67 3 8.2 3s8.2-1.34 8.2-3v-8.4" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="8.2" ry="3" fill="#FFF6E8"/><ellipse cx="12.2" cy="14.8" rx="2.4" ry="1" fill="#B05418"/></svg></span><div><div class="yd-brand-name">彼盘</div><div class="yd-brand-role">显示磁盘</div></div></div>
+              <nav class="yd-nav"><span class="on">概览</span><span>日志</span><span>设置</span></nav>
+              <div class="yd-side-foot">显示磁盘</div>
+            </aside>
+            <div class="yd-content">
+              <div class="yd-page-head"><div><h1>显示磁盘</h1><p class="yd-lede">对方连上之后，资源管理器里会多出本地磁盘。</p></div><span class="yd-primary">停止并卸载</span></div>
+              <div class="yd-stats">
+                <div class="yd-stat"><div class="yd-stat-label">WinFsp</div><div class="yd-stat-value">已安装</div><div class="yd-stat-note">2.1</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">权限</div><div class="yd-stat-value">管理员</div><div class="yd-stat-note">可以挂载</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">监听</div><div class="yd-stat-value"><span class="yd-dot"></span>18765</div><div class="yd-stat-note">TCP 和 UDP</div></div>
+                <div class="yd-stat"><div class="yd-stat-label">磁盘</div><div class="yd-stat-value">Z:、Y:</div><div class="yd-stat-note good">2 个卷</div></div>
+              </div>
+              <div class="yd-columns">
+                <section class="yd-pane"><h2>已经挂上的盘</h2><ul class="yd-rows"><li><span class="yd-drive">Z:</span><span>YonderDisk-C</span></li><li><span class="yd-drive">Y:</span><span>YonderDisk-D</span></li></ul></section>
+                <section class="yd-pane share"><h2>对方地址</h2><p>192.168.1.8:51234</p><div class="yd-field"><span class="yd-field-label">共享密钥</span><div class="yd-field-box">••••••••••••</div></div></section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-halo ground-surface" id="faq" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}' aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="faq-h">FAQ</h2>
+          <p>This version is for a trusted LAN. TCP has no TLS, and there are no accounts.</p>
+          <a class="link" href="https://github.com/ehnap/yonderdisk">Open the GitHub repository</a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Does Provide Disk need WinFsp?</h3><p>No. Only Display Disk needs WinFsp 2.1. Provide Disk lists this PC's fixed disks and USB drives, then connects out.</p></div>
+          <div class="faq__item"><h3>Does Display Disk need Administrator?</h3><p>Usually yes. If elevation is missing, the mount fails with an explanation and does not leave a broken drive letter. The window asks to elevate first.</p></div>
+          <div class="faq__item"><h3>Will the letters match the other PC?</h3><p>No. Display Disk looks for free letters from Z backwards. The other PC's C: does not become this PC's C:.</p></div>
+          <div class="faq__item"><h3>Can I connect from the internet?</h3><p>This version only sends LAN addresses to the other PC. It does not use UPnP, and it does not treat the router public address as the default connection address.</p></div>
+          <div class="faq__item"><h3>Can I run programs from this disk?</h3><p>It is meant for browsing and copying files. The disk cannot be formatted, and it is not meant for installing or running large games.</p></div>
+          <div class="faq__item"><h3>What if the key is wrong?</h3><p>The connection is refused. Display Disk does not mount, and it keeps waiting for the next connection.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Get YonderDisk source on GitHub</h2>
+        <p>GPL-3.0. Windows x64. Display Disk needs WinFsp 2.1.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/ehnap/yonderdisk">Get source<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="logo.png" alt="" width="28" height="28">YonderDisk</a>
+          <p class="footer__lede">Windows LAN disk sharing.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Window</h3><ul><li><a href="#window">Display Disk</a></li><li><a href="#lock">Panels</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Steps</h3><ul><li><a href="#steps">Mount</a></li><li><a href="#claim">Local disks</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Features</h3><ul><li><a href="#features">Path checks</a></li><li><a href="#link">Link</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>FAQ</h3><ul><li><a href="#faq">Questions</a></li><li><a href="#contact">Source</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 YonderDisk &nbsp; <a href="privacy-en.html">Privacy</a> &nbsp; <a href="terms-en.html">Terms</a></span>
+        <div class="socials"></div>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="assets/scenes/scenes.js"></script>
+<script>
+document.querySelectorAll(".lang-switch a").forEach((link) => {
+  link.addEventListener("click", () => {
+    if (location.hash) link.href = link.getAttribute("href").split("#")[0] + location.hash;
+  });
+});
+</script>
+</body>
+</html>
