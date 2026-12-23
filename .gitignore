@@ -5,3 +5,5 @@ apps/yonderdisk/src-tauri/target/
 .diskmap-*.tmp
 node_modules/
 apps/yonderdisk/dist/
+docs/.taste-skill/
+docs/shots/
