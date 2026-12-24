@@ -107,6 +107,12 @@ Get-FileHash .\YonderDisk-0.1.0-windows-x64-setup.exe -Algorithm SHA256
 4. 显示磁盘的资源管理器「此电脑」里会出现本地磁盘。默认每个对方的卷各占一个盘符，卷标类似 `YonderDisk-C`、`YonderDisk-D`。
 5. 用完后在显示磁盘点「停止并卸载」，或在提供磁盘点「断开」。
 
+<p align="center">
+  <img src="docs/screenshots/this-pc.png" width="720" alt="此电脑中的本地磁盘，以及映射过来的 YonderDisk-D 和 YonderDisk-C">
+</p>
+
+这张图里，后面两个 `YonderDisk-D (Y:)` 和 `YonderDisk-C (Z:)` 是映射盘。它们在「此电脑」里显示为本地磁盘。其余盘符是这台电脑自己的盘。
+
 窗口默认端口 **18765**。显示磁盘需要在防火墙里放行入站 TCP 18765；使用 QUIC 时再放行入站 UDP 18765。彼盘不会自动添加防火墙规则。
 
 共享密钥由显示磁盘生成。设置里可以记住角色、地址、端口和密钥，这些只写在本机。

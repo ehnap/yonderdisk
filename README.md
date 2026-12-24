@@ -107,6 +107,12 @@ The window UI is in Chinese. The Display Disk screenshot shows the page before e
 4. On Display Disk, File Explorer → This PC shows local disks. By default each remote volume gets its own letter, with labels such as `YonderDisk-C` and `YonderDisk-D`.
 5. When finished, click Stop and unmount on Display Disk, or Disconnect on Provide Disk.
 
+<p align="center">
+  <img src="docs/screenshots/this-pc.png" width="720" alt="This PC showing local disks plus mapped YonderDisk-D and YonderDisk-C">
+</p>
+
+In this screenshot, `YonderDisk-D (Y:)` and `YonderDisk-C (Z:)` are the mapped disks. They appear under This PC as local disks. The other letters are this PC's own drives.
+
 The window defaults to port **18765**. Display Disk needs inbound TCP 18765 in the firewall, and inbound UDP 18765 when using QUIC. YonderDisk does not add firewall rules.
 
 Display Disk generates the shared key. Settings can remember the role, address, port, and key. Those values stay on this PC.
