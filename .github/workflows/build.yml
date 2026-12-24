@@ -1,0 +1,94 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: apps/yonderdisk/package-lock.json
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install frontend dependencies
+        working-directory: apps/yonderdisk
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: apps/yonderdisk
+        run: npm run build
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Build CLI
+        run: cargo build --release --locked --package diskmap-client --package diskmap-server
+
+      - name: Build window
+        working-directory: apps/yonderdisk
+        run: npm run tauri build -- --ci -- --locked
+
+      - name: Package Windows artifacts
+        shell: pwsh
+        run: |
+          $version = (Get-Content apps/yonderdisk/src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          $out = "dist-release"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+
+          $setup = Get-ChildItem target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          if (-not $setup) { throw "NSIS installer was not produced" }
+          Copy-Item $setup.FullName "$out/YonderDisk-$version-windows-x64-setup.exe"
+          Copy-Item target/release/yonderdisk.exe "$out/YonderDisk-$version-windows-x64.exe"
+
+          $cli = Join-Path $out "cli"
+          New-Item -ItemType Directory -Force -Path $cli | Out-Null
+          Copy-Item target/release/diskmap-client.exe, target/release/diskmap-server.exe $cli
+          Compress-Archive -Path "$cli/*" -DestinationPath "$out/YonderDisk-cli-$version-windows-x64.zip"
+          Remove-Item -Recurse -Force $cli
+
+          $sums = foreach ($file in Get-ChildItem $out -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | Sort-Object Name) {
+            $hash = (Get-FileHash -Algorithm SHA256 -Path $file.FullName).Hash.ToLowerInvariant()
+            "$hash  $($file.Name)"
+          }
+          $sums | Set-Content -Path "$out/SHA256SUMS.txt" -Encoding ascii
+
+          Get-ChildItem $out | Format-Table Name, Length
+          Get-Content "$out/SHA256SUMS.txt"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: YonderDisk-windows-x64
+          path: dist-release/*
+          if-no-files-found: error
+          retention-days: 14

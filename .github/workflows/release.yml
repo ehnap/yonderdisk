@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: YonderDisk-windows-x64
+          path: dist-release
+
+      - name: Check tag matches app version
+        shell: pwsh
+        run: |
+          $version = (Get-Content apps/yonderdisk/src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          $expected = "v$version"
+          if ($env:GITHUB_REF_NAME -ne $expected) {
+            throw "Tag $env:GITHUB_REF_NAME does not match app version $version; expected $expected"
+          }
+          $required = @(
+            "YonderDisk-$version-windows-x64-setup.exe",
+            "YonderDisk-$version-windows-x64.exe",
+            "YonderDisk-cli-$version-windows-x64.zip",
+            "SHA256SUMS.txt"
+          )
+          foreach ($name in $required) {
+            if (-not (Test-Path "dist-release/$name")) {
+              throw "Missing release file $name"
+            }
+          }
+          Get-ChildItem dist-release | Format-Table Name, Length
+          Get-Content dist-release/SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $version = (Get-Content apps/yonderdisk/src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          gh release create $env:GITHUB_REF_NAME dist-release/* `
+            --verify-tag `
+            --title "YonderDisk $version" `
+            --generate-notes
