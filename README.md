@@ -83,6 +83,24 @@ Replace the file name with the file you downloaded. Building from source is opti
 
 Install YonderDisk, or run the portable `YonderDisk-<version>-windows-x64.exe`. Open it on both PCs and pick a side on each.
 
+<p align="center">
+  <img src="docs/screenshots/role.png" width="720" alt="YonderDisk role selection: Provide Disk or Display Disk">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/display.png" width="720" alt="Display Disk overview with LAN addresses hidden">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/provide.png" width="720" alt="Provide Disk overview before connecting">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/display-settings.png" width="720" alt="Display Disk settings for protocol, port, and timeout">
+</p>
+
+The window UI is in Chinese. The Display Disk screenshot shows the page before elevation, with LAN addresses hidden.
+
 1. Display Disk: confirm WinFsp is installed and open the app as Administrator. Click Start listening. The window shows the LAN address, port, and shared key.
 2. Send the address and shared key to the Provide Disk PC.
 3. Provide Disk: enter the other PC's address and the shared key, then click Connect.
@@ -93,7 +111,7 @@ The window defaults to port **18765**. Display Disk needs inbound TCP 18765 in t
 
 Display Disk generates the shared key. Settings can remember the role, address, port, and key. Those values stay on this PC.
 
-The window UI is in Chinese. Interface notes are in [docs/ui.md](docs/ui.md).
+Interface notes are in [docs/ui.md](docs/ui.md).
 
 ### Command line
 

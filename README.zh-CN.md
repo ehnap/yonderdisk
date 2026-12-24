@@ -83,6 +83,24 @@ Get-FileHash .\YonderDisk-0.1.0-windows-x64-setup.exe -Algorithm SHA256
 
 安装彼盘，或直接运行便携版 `YonderDisk-<版本>-windows-x64.exe`。两台电脑各开一次，各选一边。
 
+<p align="center">
+  <img src="docs/screenshots/role.png" width="720" alt="彼盘选择角色：提供磁盘或显示磁盘">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/display.png" width="720" alt="显示磁盘概览，局域网地址已隐藏">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/provide.png" width="720" alt="提供磁盘概览，尚未连接">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/display-settings.png" width="720" alt="显示磁盘设置：协议、端口和超时">
+</p>
+
+显示磁盘这张图是尚未提升权限时的页面，局域网地址已隐藏。
+
 1. 显示磁盘：确认已安装 WinFsp，并以管理员身份打开。点「开始监听」。窗口会给出局域网地址、端口和共享密钥。
 2. 把地址和共享密钥发给提供磁盘那台电脑。
 3. 提供磁盘：填对方地址和共享密钥，点「连接」。
