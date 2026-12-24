@@ -12,6 +12,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/ehnap/yonderdisk/releases/latest">
+    <img src="https://img.shields.io/github/v/release/ehnap/yonderdisk?style=flat" alt="GitHub release">
+  </a>
+  <a href="https://github.com/ehnap/yonderdisk/actions/workflows/build.yml">
+    <img src="https://github.com/ehnap/yonderdisk/actions/workflows/build.yml/badge.svg" alt="Build">
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-GPL--3.0-3DA639?style=flat" alt="GPL-3.0">
   </a>
@@ -25,7 +31,10 @@
 
 <p align="center">Show one Windows PC's disks as local disks on another PC on the same LAN.</p>
 
-<p align="center"><a href="https://ehnap.github.io/yonderdisk/">Landing page</a></p>
+<p align="center">
+  <a href="https://github.com/ehnap/yonderdisk/releases/latest">Download</a> ·
+  <a href="https://ehnap.github.io/yonderdisk/">Landing page</a>
+</p>
 
 YonderDisk lets two Windows computers share disks on a LAN. One PC provides the disks. The other mounts them. File Explorer shows drive letters under This PC, not a network location. The mount uses WinFsp's local disk device, so Disk Management does not gain a new physical disk.
 
@@ -39,6 +48,27 @@ YonderDisk lets two Windows computers share disks on a LAN. One PC provides the 
 WinFsp - Windows File System Proxy, Copyright (C) Bill Zissimopoulos  
 https://github.com/winfsp/winfsp
 
+## Download
+
+Get the current Windows build from [GitHub Releases](https://github.com/ehnap/yonderdisk/releases/latest).
+
+| File | Use |
+| --- | --- |
+| `YonderDisk-<version>-windows-x64-setup.exe` | Window installer. Most people want this |
+| `YonderDisk-<version>-windows-x64.exe` | Window program without installing |
+| `YonderDisk-cli-<version>-windows-x64.zip` | `diskmap-client.exe` and `diskmap-server.exe` |
+| `SHA256SUMS.txt` | SHA-256 of the files above |
+
+These builds are unsigned. Windows SmartScreen may ask before they run.
+
+To check a download, compare its SHA-256 with `SHA256SUMS.txt`:
+
+```text
+Get-FileHash .\YonderDisk-0.1.0-windows-x64-setup.exe -Algorithm SHA256
+```
+
+Replace the file name with the file you downloaded. Building from source is optional.
+
 ## Getting started
 
 ### Requirements
@@ -49,29 +79,9 @@ https://github.com/winfsp/winfsp
 - Both PCs on the same LAN. This version's TCP has **no TLS**, so use it only on a trusted LAN
 - The window needs WebView2. Windows 11 includes it. If it is missing, YonderDisk asks before downloading the installer from Microsoft
 
-Building from source also needs:
-
-- Rust stable (edition 2021), target `x86_64-pc-windows-msvc`
-- Node.js and npm to build the window
-- The build does not require WinFsp or libclang. `third_party/winfsp-sys` uses pregenerated WinFsp 2.1 bindings and import libraries, and delay-loads the DLL. Running Display Disk still needs `winfsp-x64.dll`
-
 ### Window
 
-Build and open the window:
-
-```text
-cd apps\yonderdisk
-npm install
-npm run tauri dev
-```
-
-Release window build:
-
-```text
-npm run tauri build
-```
-
-Open YonderDisk on both PCs and pick a side on each.
+Install YonderDisk, or run the portable `YonderDisk-<version>-windows-x64.exe`. Open it on both PCs and pick a side on each.
 
 1. Display Disk: confirm WinFsp is installed and open the app as Administrator. Click Start listening. The window shows the LAN address, port, and shared key.
 2. Send the address and shared key to the Provide Disk PC.
@@ -87,18 +97,7 @@ The window UI is in Chinese. Interface notes are in [docs/ui.md](docs/ui.md).
 
 ### Command line
 
-Build from the repository root:
-
-```text
-cargo build --release
-```
-
-Outputs:
-
-```text
-target\release\diskmap-client.exe
-target\release\diskmap-server.exe
-```
+Download `YonderDisk-cli-<version>-windows-x64.zip` and extract `diskmap-client.exe` and `diskmap-server.exe`.
 
 On the Display Disk PC, from an Administrator terminal:
 
@@ -166,6 +165,42 @@ Optional flags:
 
 CLI `--token` is the same shared key as in the window.
 
+## Build from source
+
+Building from source needs:
+
+- Rust stable (edition 2021), target `x86_64-pc-windows-msvc`
+- Node.js and npm to build the window
+- The build does not require WinFsp or libclang. `third_party/winfsp-sys` uses pregenerated WinFsp 2.1 bindings and import libraries, and delay-loads the DLL. Running Display Disk still needs `winfsp-x64.dll`
+
+Window:
+
+```text
+cd apps\yonderdisk
+npm install
+npm run tauri dev
+```
+
+Release window build:
+
+```text
+npm run tauri build
+```
+
+Command line, from the repository root:
+
+```text
+cargo build --release
+```
+
+Outputs:
+
+```text
+target\release\diskmap-client.exe
+target\release\diskmap-server.exe
+target\release\yonderdisk.exe
+```
+
 ## Development
 
 ```text
@@ -174,6 +209,8 @@ cargo test
 ```
 
 `cargo test` covers protocol encoding and path checks. It does not mount WinFsp. Path and read/write tests use a temporary directory and do not change the system disk.
+
+GitHub Actions builds Windows on pushes to `main` and on pull requests. A `v*` tag that matches the app version publishes a GitHub Release.
 
 ## Protocol
 

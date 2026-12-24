@@ -12,6 +12,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/ehnap/yonderdisk/releases/latest">
+    <img src="https://img.shields.io/github/v/release/ehnap/yonderdisk?style=flat" alt="GitHub release">
+  </a>
+  <a href="https://github.com/ehnap/yonderdisk/actions/workflows/build.yml">
+    <img src="https://github.com/ehnap/yonderdisk/actions/workflows/build.yml/badge.svg" alt="Build">
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-GPL--3.0-3DA639?style=flat" alt="GPL-3.0">
   </a>
@@ -25,7 +31,10 @@
 
 <p align="center">把一台 Windows 电脑上的磁盘，显示成同一局域网里另一台电脑上的本地磁盘。</p>
 
-<p align="center"><a href="https://ehnap.github.io/yonderdisk/">宣传页</a></p>
+<p align="center">
+  <a href="https://github.com/ehnap/yonderdisk/releases/latest">下载</a> ·
+  <a href="https://ehnap.github.io/yonderdisk/">宣传页</a>
+</p>
 
 彼盘让两台 Windows 电脑在局域网里共用磁盘。一台负责提供磁盘，一台负责把这些盘挂出来。资源管理器「此电脑」里看到的是盘符，不是网络位置。它走 WinFsp 的本地磁盘设备，磁盘管理器里不会出现一块新的物理盘。
 
@@ -39,6 +48,27 @@
 WinFsp - Windows File System Proxy, Copyright (C) Bill Zissimopoulos  
 https://github.com/winfsp/winfsp
 
+## 下载
+
+当前 Windows 版本从 [GitHub Releases](https://github.com/ehnap/yonderdisk/releases/latest) 获取。
+
+| 文件 | 用途 |
+| --- | --- |
+| `YonderDisk-<版本>-windows-x64-setup.exe` | 窗口安装包。大多数人用这个 |
+| `YonderDisk-<版本>-windows-x64.exe` | 窗口单文件，不用安装 |
+| `YonderDisk-cli-<版本>-windows-x64.zip` | `diskmap-client.exe` 和 `diskmap-server.exe` |
+| `SHA256SUMS.txt` | 以上文件的 SHA-256 |
+
+这些构建没有代码签名。Windows SmartScreen 可能会在运行前询问。
+
+核对下载文件时，把它的 SHA-256 和 `SHA256SUMS.txt` 对比：
+
+```text
+Get-FileHash .\YonderDisk-0.1.0-windows-x64-setup.exe -Algorithm SHA256
+```
+
+把文件名换成你实际下载的文件。从源码编译是可选的。
+
 ## 开始使用
 
 ### 环境
@@ -49,29 +79,9 @@ https://github.com/winfsp/winfsp
 - 两台机器在同一局域网。当前版本的 TCP **没有 TLS**，只适合可信局域网
 - 窗口需要 WebView2。Windows 11 自带。缺少时，彼盘会询问是否从微软下载安装
 
-从源码编译还需要：
-
-- Rust stable（edition 2021），目标 `x86_64-pc-windows-msvc`
-- 编译窗口还需要 Node.js 和 npm
-- 编译不要求已经安装 WinFsp，也不要求 libclang。`third_party/winfsp-sys` 使用 WinFsp 2.1 的预生成绑定和 import library，DLL 延迟加载。运行显示磁盘必须能加载 `winfsp-x64.dll`
-
 ### 窗口
 
-编译并打开窗口：
-
-```text
-cd apps\yonderdisk
-npm install
-npm run tauri dev
-```
-
-发布用的窗口程序：
-
-```text
-npm run tauri build
-```
-
-两台电脑各开一次彼盘，各选一边。
+安装彼盘，或直接运行便携版 `YonderDisk-<版本>-windows-x64.exe`。两台电脑各开一次，各选一边。
 
 1. 显示磁盘：确认已安装 WinFsp，并以管理员身份打开。点「开始监听」。窗口会给出局域网地址、端口和共享密钥。
 2. 把地址和共享密钥发给提供磁盘那台电脑。
@@ -87,18 +97,7 @@ npm run tauri build
 
 ### 命令行
 
-在仓库根目录编译：
-
-```text
-cargo build --release
-```
-
-产物：
-
-```text
-target\release\diskmap-client.exe
-target\release\diskmap-server.exe
-```
+下载 `YonderDisk-cli-<版本>-windows-x64.zip`，解压出 `diskmap-client.exe` 和 `diskmap-server.exe`。
 
 先在显示磁盘那台电脑上，用管理员终端运行：
 
@@ -166,6 +165,42 @@ diskmap-server.exe --bind 0.0.0.0:18765 --token <共享密钥> --read-only
 
 命令行里的 `--token` 就是窗口里的共享密钥。
 
+## 从源码编译
+
+从源码编译需要：
+
+- Rust stable（edition 2021），目标 `x86_64-pc-windows-msvc`
+- 编译窗口还需要 Node.js 和 npm
+- 编译不要求已经安装 WinFsp，也不要求 libclang。`third_party/winfsp-sys` 使用 WinFsp 2.1 的预生成绑定和 import library，DLL 延迟加载。运行显示磁盘必须能加载 `winfsp-x64.dll`
+
+窗口：
+
+```text
+cd apps\yonderdisk
+npm install
+npm run tauri dev
+```
+
+发布用的窗口程序：
+
+```text
+npm run tauri build
+```
+
+命令行在仓库根目录编译：
+
+```text
+cargo build --release
+```
+
+产物：
+
+```text
+target\release\diskmap-client.exe
+target\release\diskmap-server.exe
+target\release\yonderdisk.exe
+```
+
 ## 开发
 
 ```text
@@ -174,6 +209,8 @@ cargo test
 ```
 
 `cargo test` 覆盖协议编解码和路径检查，不挂载 WinFsp。路径和读写测试使用临时目录，不会改系统盘。
+
+GitHub Actions 会在推送到 `main` 以及 Pull Request 时编译 Windows。`v*` 标签和应用版本一致时，会发布 GitHub Release。
 
 ## 协议
 
