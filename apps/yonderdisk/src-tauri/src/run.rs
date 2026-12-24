@@ -436,12 +436,7 @@ pub async fn connect_peer(inner: Arc<Inner>, request: ConnectRequest) -> Result<
         .parse()
         .map_err(|_| "请填写对方地址，例如 192.168.1.20:18765".to_string())?;
     let transport = match request.transport.as_str() {
-        "tcp" => {
-            if !request.cert_hash.trim().is_empty() {
-                return Err("证书指纹只在 QUIC 时使用。".into());
-            }
-            Transport::Tcp
-        }
+        "tcp" => Transport::Tcp,
         "quic" => {
             let hash = request.cert_hash.trim();
             let cert_hash = if hash.is_empty() {

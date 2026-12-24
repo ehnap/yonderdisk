@@ -599,7 +599,7 @@ async function connect() {
       host: state.config.host.trim(),
       token: state.config.token,
       transport: state.config.transport,
-      certHash: state.config.certHash.trim(),
+      certHash: state.config.transport === "quic" ? state.config.certHash.trim() : "",
       readOnly: state.config.readOnly,
       chunkKib: state.config.chunkKib,
       maxFileGib: state.config.maxFileGib,
