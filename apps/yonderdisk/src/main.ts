@@ -42,7 +42,7 @@ const state = {
   about: {
     name: "彼盘",
     english: "YonderDisk",
-    version: "0.1.0",
+    version: "0.1.1",
     summary: "把另一台电脑的磁盘显示成本机的本地磁盘。",
   },
 };

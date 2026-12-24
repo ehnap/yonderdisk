@@ -64,7 +64,7 @@ These builds are unsigned. Windows SmartScreen may ask before they run.
 To check a download, compare its SHA-256 with `SHA256SUMS.txt`:
 
 ```text
-Get-FileHash .\YonderDisk-0.1.0-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\YonderDisk-0.1.1-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Replace the file name with the file you downloaded. Building from source is optional.

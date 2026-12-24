@@ -17,4 +17,4 @@ winfsp-sys = { path = "third_party/winfsp-sys" }
 edition = "2021"
 license = "GPL-3.0"
 publish = false
-version = "0.1.0"
+version = "0.1.1"

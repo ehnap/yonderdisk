@@ -64,7 +64,7 @@ https://github.com/winfsp/winfsp
 核对下载文件时，把它的 SHA-256 和 `SHA256SUMS.txt` 对比：
 
 ```text
-Get-FileHash .\YonderDisk-0.1.0-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\YonderDisk-0.1.1-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 把文件名换成你实际下载的文件。从源码编译是可选的。
